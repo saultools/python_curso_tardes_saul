@@ -8,3 +8,12 @@ Devuelve el alumno añadido. Si no se pudo añadir error con codigo de estado 40
 
 Aclaración: El idAlumno no se proporciona al dar de alta un alumno. Se genera automáticamente.
 """
+
+# Codigo de Antonio
+
+from fastapi import FastAPI
+from controller import alumnos_controller
+
+app=FastAPI()
+
+app.include_router(alumnos_controller.router)
