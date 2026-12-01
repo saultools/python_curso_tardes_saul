@@ -37,7 +37,7 @@ with tab2:
     nota_minima=st.number_input("Nota mínima: ")
     nota_maxima=st.number_input("Nota máxima: ")
     if st.button("Ver estudiantes"):
-        resp=http.get(url+f"estudiantes/{nota_minima}/{nota_maxima}")
+        resp=http.get(f"{url}estudiantes/{nota_minima}/{nota_maxima}")
         st.table(resp.json())
 
 with tab3:

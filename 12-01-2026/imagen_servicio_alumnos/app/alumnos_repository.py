@@ -56,7 +56,7 @@ class AlumnoRepository:
         con.commit()
         con.close()
     """
-    # funciones de gptina
+    # funciones de gptina (me fallaba la función de API "DELETE, por que connection_pool no cerraba bien")
     def find_by_email(self, email: str):
         con = connection_pool.get_connection()
         cursor = None
