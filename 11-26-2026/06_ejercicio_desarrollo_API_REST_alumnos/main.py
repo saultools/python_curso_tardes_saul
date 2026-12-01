@@ -12,8 +12,17 @@ Aclaración: El idAlumno no se proporciona al dar de alta un alumno. Se genera a
 # Codigo de Antonio
 
 from fastapi import FastAPI
-from controller import alumnos_controller
+import alumnos_controller
+from fastapi.middleware.cors import CORSMiddleware
 
 app=FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],   
+    allow_methods=["*"],
+    allow_headers=["*"],
+) 
 
 app.include_router(alumnos_controller.router)
+
+# uvicorn main:app --reload --port 8000 (terminal pip con .venv, acuerdate de estar en el /path correcto)

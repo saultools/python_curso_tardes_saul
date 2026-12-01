@@ -1,0 +1,4 @@
+BUILD
+PS C:\Users\Tardes\python_curso_tardes_saul\12-01-2026\imagen_servicio_alumnos> docker build -t imagen-alumnos .
+RUN 
+docker run --name alumnos -e PASS_DB=root -p 8001:8000 imagen-alumnos

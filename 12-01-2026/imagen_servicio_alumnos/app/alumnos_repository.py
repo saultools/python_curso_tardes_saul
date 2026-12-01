@@ -1,7 +1,7 @@
 # Codigo de Antonio
 
-from model.alumnos_model import Alumno
-from config.db_config import connection_pool
+from alumnos_model import Alumno
+from config_db import connection_pool
 class AlumnoRepository:
     def save(self,alumno:Alumno):
         sql="insert into alumnos (nombre,curso,nota,email) values(%s,%s,%s,%s)"
@@ -31,6 +31,15 @@ class AlumnoRepository:
         alumno=cursor.fetchone()
         con.close()
         return alumno
+    def find_by_curso(self,curso:str):
+            sql="select * from alumnos where curso=%s"
+            con=connection_pool.get_connection()
+            cursor=con.cursor(dictionary=True)
+            cursor.execute(sql,(curso,))
+            alumnos=cursor.fetchall()
+            con.close()
+            return alumnos
+    """
     def find_by_email(self,email:str):
         sql="select * from alumnos where email=%s"
         con=connection_pool.get_connection()
@@ -39,14 +48,6 @@ class AlumnoRepository:
         alumno=cursor.fetchone()
         con.close()
         return alumno
-    def find_by_curso(self,curso:str):
-        sql="select * from alumnos where curso=%s"
-        con=connection_pool.get_connection()
-        cursor=con.cursor(dictionary=True)
-        cursor.execute(sql,(curso,))
-        alumnos=cursor.fetchall()
-        con.close()
-        return alumnos
     def delete_by_email(self,email:str):
         sql="delete from alumnos where email=%s"
         con=connection_pool.get_connection()
@@ -54,3 +55,37 @@ class AlumnoRepository:
         cursor.execute(sql,(email,))
         con.commit()
         con.close()
+    """
+    # funciones de gptina
+    def find_by_email(self, email: str):
+        con = connection_pool.get_connection()
+        cursor = None
+        try:
+            cursor = con.cursor(dictionary=True, buffered=True)
+            cursor.execute(
+                "SELECT * FROM alumnos WHERE email = %s",
+                (email,)
+            )
+            return cursor.fetchone()
+        finally:
+            if cursor is not None:
+                cursor.close()
+            con.close()
+    def delete_by_email(self, email: str):
+        con = connection_pool.get_connection()
+        cursor = None
+
+        try:
+            cursor = con.cursor()
+            cursor.execute(
+                "DELETE FROM alumnos WHERE email = %s",
+                (email,)
+            )
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+        finally:
+            if cursor is not None:
+                cursor.close()
+            con.close()

@@ -1,7 +1,7 @@
 # Codigo de Antonio
 
-from repository.alumnos_repository import AlumnoRepository
-from model.alumnos_model import Alumno
+from alumnos_repository import AlumnoRepository
+from alumnos_model import Alumno
 class AlumnoService:
     alumno_repository=AlumnoRepository()    
     def alta_alumno(self,alumno:Alumno):

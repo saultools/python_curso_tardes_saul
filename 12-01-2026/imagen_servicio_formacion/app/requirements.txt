@@ -1,0 +1,7 @@
+typing
+fastapi
+pydantic
+httpx
+polars
+uvicorn
+mysql-connector-python
