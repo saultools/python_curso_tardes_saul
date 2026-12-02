@@ -14,7 +14,7 @@ import streamlit as st
 import matplotlib.pyplot as plt
 
 tab1,tab2,tab3=st.tabs(["Nuevo estudiante","Buscar por rango","Información cursos"])
-url="Http://localhost:9000/"
+url="http://localhost:9000/"
 with tab1:
     
     nombre=st.text_input("Nombre del estudiante:")

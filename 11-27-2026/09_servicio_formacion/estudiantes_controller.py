@@ -25,7 +25,8 @@ def nuevo_estudiante(estudiante:Estudiante,response:Response):
         "email":"aa-@gmail.com",
         "calificacion":0.1
     }
-"""@router.get(path="/info")
+"""
+@router.get(path="/info") # GET http://localhost:9000/info
 def informacion_cursos():
     return estudiante_service.obtener_datos()
 # usar POSTMAN Community Edition para testear los fastAPI endpoints.

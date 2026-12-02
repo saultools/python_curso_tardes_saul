@@ -23,7 +23,7 @@ def alta_alumno(alumno:Alumno,response:Response):
 }
 """
 
-@router.get(path="/alumnos",response_model=List[Alumno]) # GET http://localhost:8000/alumnos/
+@router.get(path="/alumnos",response_model=List[Alumno]) # GET http://localhost:8000/alumnos
 def todos_alumnos():
     return alumno_service.todos_alumnos()
 

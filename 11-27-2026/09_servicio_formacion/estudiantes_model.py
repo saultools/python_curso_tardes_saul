@@ -4,7 +4,8 @@ from pydantic import BaseModel
 
 
 class Alumno:
-    def __init__(self,nombre,curso,email,nota):
+    def __init__(self,idAlumno,nombre,curso,email,nota):
+        self.idAlumno=idAlumno
         self.nombre=nombre
         self.curso=curso
         self.email=email
